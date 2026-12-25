@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MARCH Квіз — Тактична медицина</title>
+<meta name="description" content="Тренуйте алгоритм MARCH за настановами TCCC. 40 запитань із поясненнями.">
+<meta name="theme-color" content="#101310">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAcElEQVR4nO3PQQ3AIBBFQTRwqER0IqoCamEPhN9NJnkC3oz5zNaN+AFA+gAgfQCQPgBIHwCkD34E2O8qBgAAAAAAAAAAcA9QPzsbAAAAAAAAAAAAQLmzZ8UAAAAAAAAAAAAaB5AOIB1AOoB0AOnaAz620GUXJvPQ/gAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="./manifest.json">
+<style>
+:root{--bg:#101310;--panel:#1c201e;--line:#333934;--muted:#a6aea8;--lime:#c0f466;--green:#90df86;--red:#ff9085;--inset:env(safe-area-inset-bottom,0px);font:100% -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#f4f6f2}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}body{min-height:100svh;line-height:1.45;isolation:isolate}
+#contours{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.82;mask-image:linear-gradient(90deg,black,transparent 32%,transparent 68%,black)}
+button,input{font:inherit;color:inherit}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;display:inline-flex;gap:9px;align-items:center;justify-content:center;cursor:pointer;padding:0;font-weight:600;transition:color .13s,background .13s,border-color .13s,transform .13s}
+button:active:not(:disabled){transform:scale(.985)}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--lime);outline-offset:4px}h1:focus{outline:0}
+a{color:var(--lime);text-underline-offset:.19em}
+svg{display:block;flex:none}em{font-style:normal;color:var(--lime)}
+header{background:#131613fc;border-bottom:1px solid #2b302b}
+.bar{width:min(1180px,92%);height:76px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{justify-self:start;font-weight:950;letter-spacing:-1.2px;font-size:1.43rem;line-height:1;gap:10px}
+.brand span{transform:skewX(-7deg);font-family:"Arial Black","Arial",sans-serif;font-weight:1000}
+.brand svg{color:var(--lime);width:35px}
+nav,.tools,.row,.mode,.score,.label,.counts,.controls,.badges,.subhead{display:flex;align-items:center}
+nav{gap:38px;height:100%}nav button{color:var(--muted);height:100%;position:relative;font-size:.98rem;gap:9px}
+nav button[aria-current]{color:var(--lime)}nav button[aria-current]:after{content:"";position:absolute;height:3px;background:var(--lime);bottom:-1px;left:-6px;right:-6px;border-radius:4px 4px 0 0}
+.tools{gap:12px;justify-content:flex-end}
+.tool,.expand,.close{width:40px;height:40px;border-radius:11px;background:#1d211e;border:1px solid var(--line);color:#dce0da}
+.tool[aria-pressed=true]{color:var(--lime)}
+main{width:min(880px,91%);margin:0 auto;padding:clamp(22px,3.8vh,44px) 0 40px}
+.row{justify-content:space-between;gap:12px}
+.mode{padding:4px;gap:3px;background:#1a1e1b;border:1px solid #2f362f;border-radius:12px}
+.mode button{padding:9px 15px;line-height:1.2;font-size:.925rem;color:var(--muted);border-radius:8px;gap:8px}
+.mode button[aria-pressed=true]{color:#15200a;background:var(--lime);font-weight:700}
+.label{gap:10px;font-weight:700;font-size:1.06rem;letter-spacing:-.2px}
+.label small{font:inherit;color:#969e98;font-weight:500}
+.counts{gap:18px;font-variant-numeric:tabular-nums}
+.score{gap:14px;border-left:1px solid #3a3e3a;padding-left:18px;font-size:1rem;font-weight:600}
+.score>span{display:flex;gap:6px;align-items:center}
+.ok{color:var(--green)}.no{color:var(--red)}
+.segments{display:flex;gap:6px;margin:17px 0 22px}
+.segments.long{gap:2px}
+.segments span{background:#323832;flex:1;height:5px;border-radius:4px}
+.segments .now{background:var(--lime);box-shadow:0 0 12px #c0f46625}
+.segments .passed{background:var(--green)}.segments .miss{background:var(--red)}
+.photo{position:relative;width:100%;height:clamp(234px,35.5vh,360px);border-radius:18px;overflow:hidden;background:#232a24;isolation:isolate}
+.photo>img{width:100%;height:100%;object-fit:cover;display:block;object-position:center var(--pos,49%)}
+.photo:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff22,inset 0 -48px 65px -50px #000a;border-radius:inherit}
+.frame{position:absolute;inset:18px;pointer-events:none;color:#ffffffe0;background:linear-gradient(currentColor 0 0) left top,linear-gradient(currentColor 0 0) left top,linear-gradient(currentColor 0 0) right top,linear-gradient(currentColor 0 0) right top,linear-gradient(currentColor 0 0) left bottom,linear-gradient(currentColor 0 0) left bottom,linear-gradient(currentColor 0 0) right bottom,linear-gradient(currentColor 0 0) right bottom;background-size:20px 2px,2px 20px;background-repeat:no-repeat;filter:drop-shadow(0 1px 3px #0004)}
+.expand{position:absolute;right:31px;bottom:30px;width:39px;height:39px;color:white;background:#0a0d0ac9;border:1px solid #ffffff4a;backdrop-filter:blur(10px);z-index:1}
+.tag{position:absolute;left:31px;top:30px;font-weight:650;font-size:.8rem;background:#0a0d0acc;color:white;letter-spacing:1.3px;padding:6px 11px;border-radius:6px;text-transform:uppercase}
+.question{margin:clamp(18px,2.75vh,28px) 0 18px}
+h1,.title{letter-spacing:-.9px;font-size:clamp(1.65rem,2.5vw,2rem);font-weight:720;line-height:1.2}
+.subtitle{font-size:1rem;color:var(--muted);margin-top:8px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.option{min-height:clamp(62px,7.6vh,78px);border:1px solid #353c36;border-radius:13px;background:#1c211e;padding:12px 20px 12px 16px;justify-content:start;text-align:left;gap:15px;font-size:1.13rem;letter-spacing:-.15px;line-height:1.25;overflow-wrap:anywhere}
+.key{width:34px;height:34px;flex-shrink:0;border:1px solid #414840;display:grid;place-items:center;background:#292e2a;border-radius:8px;color:#c9cfc8;font-size:.95rem;font-weight:600}
+.status{margin-left:auto;flex:none}.radio{display:block;width:20px;height:20px;border-radius:50%;border:1.6px solid #596158}
+.option.right{border-color:#96d875;background:#253b23;color:#d6ffbf}
+.option.wrong{border-color:#e18178;background:#432928;color:#ffccc4}
+.right .key,.wrong .key{border-color:transparent;color:var(--bg)}.right .key{background:var(--green)}.wrong .key{background:var(--red)}
+.option:disabled:not(.right,.wrong){opacity:.62}
+.controls{justify-content:space-between;gap:14px;min-height:49px;margin-top:14px;color:#a5aca5;font-size:.93rem}
+.hints{display:flex;align-items:center;gap:7px;color:#9fa69e;font-size:.88rem}
+kbd{font-family:inherit;background:#1d211e;border:1px solid #393f38;color:#b5bcb5;font-size:.83rem;padding:1px 6px;border-radius:5px}
+.link{color:#b3bab4;min-height:42px;font-size:.925rem}
+.controls .link:last-child{margin-left:auto}
+.action,.secondary{padding:12px 21px;line-height:1.25;min-height:46px;font-weight:700;border-radius:11px;color:#151d0d;background:var(--lime)}
+.secondary{background:#262d27;color:#f4f6f2;border:1px solid #3b433a}
+.action:disabled{opacity:.45}.feedback{color:white;line-height:1.4;flex:1;font-size:1rem}
+.feedback .link{min-height:30px;margin-left:14px;text-decoration:underline;text-underline-offset:3px}
+.textcase{display:grid;gap:16px;background:linear-gradient(120deg,#222c21,#1b211d);border:1px solid #394337;padding:clamp(24px,4vw,42px);border-radius:17px;min-height:210px;align-content:center}
+.eyebrow{display:flex;align-items:center;gap:8px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--lime);font-size:.8rem}
+.textcase strong{font-size:clamp(1.52rem,3.1vw,2.2rem);line-height:1.2;letter-spacing:-.6px}
+.badges{gap:8px;flex-wrap:wrap}.badges span{border:1px solid #485145;background:#2a322a;padding:6px 11px;border-radius:8px;font-weight:500}
+@media(hover:hover){
+ .option:hover:not(:disabled){border-color:#a6c780;background:#252d22}
+ .option:hover:not(:disabled) .key{background:var(--lime);color:var(--bg);border-color:transparent}
+ .option:hover:not(:disabled) .radio{border-color:var(--lime)}
+ .action:hover{background:#d1ff88}.link:hover,nav button:hover,.tool:hover,.mode button[aria-pressed=false]:hover,.close:hover{color:var(--lime)}
+ .card:hover,.secondary:hover{border-color:#869282;background:#262d26}
+ .expand:hover{background:#0a0d0a}
+}
+dialog{padding:0;border:1px solid #424a40;border-radius:21px;background:#191e1a;color:inherit;max-width:min(92%,500px);width:100%;max-height:89dvh;box-shadow:0 30px 130px #0009}
+dialog::backdrop{background:#050805c9;backdrop-filter:blur(5px)}body:has(dialog[open]){overflow:hidden}
+.dhead{position:sticky;top:0;z-index:1;padding:19px 23px;background:#191e1afb;border-bottom:1px solid var(--line)}
+h2{font-size:1.36rem;letter-spacing:-.4px}.dcontent{padding:22px 23px 24px}
+.close{width:34px;height:34px;flex:none;background:#292f2a}
+dialog.zoom{width:fit-content;max-width:97vw;max-height:96dvh;background:#090b08;border-radius:14px}
+.zoom img{display:block;max-width:96vw;max-height:94dvh;object-fit:contain;min-width:min(76vw,1000px)}
+.zoom .close{position:absolute;top:15px;right:15px;color:white;background:#090b08b8}
+fieldset{border:none;margin:0 0 21px;padding:0;min-width:0}
+legend{font-weight:650;margin-bottom:10px;padding:0}
+.check{display:flex;gap:12px;align-items:center;min-height:43px;cursor:pointer}
+.check input{margin:0;accent-color:var(--lime);width:20px;height:20px}
+.mode.wide button{flex:1;padding:11px 8px}
+.full{width:100%}.note{color:var(--muted);font-size:.91rem;line-height:1.55}
+.note+.action,.note+.secondary{margin-top:20px}
+.subhead{gap:10px;justify-content:space-between;flex-wrap:wrap;margin:20px 0}
+.subhead .mode{flex-shrink:0}
+.search{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:10px;color:#bbc2bb;flex:1;min-width:190px;border:1px solid var(--line);padding:0 13px}
+.search input{background:transparent;border:0;width:100%;min-width:0;height:45px;color:white;font-size:1rem;outline:none}
+.search:focus-within{border-color:var(--lime)}
+.cards,.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
+.card,.box,.metric{border:1px solid var(--line);background:#1b201c;border-radius:15px;overflow:hidden}
+.card{display:flex;align-items:stretch;gap:0;text-align:left;flex-direction:column;justify-content:flex-start;line-height:1.4}
+.card img{width:100%;aspect-ratio:1.72;object-fit:cover}
+.card>span{padding:15px;display:grid;gap:6px}.card small{font-weight:400;color:var(--muted);font-size:.91rem}
+.card b{font-size:1.09rem}.cards>p{grid-column:1/-1}
+.detailpic{display:block;width:100%;border-radius:11px}
+dl{margin:12px 0 16px}
+dl div,.line{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #363e36;padding:12px 0}
+dt,.line span{color:#bec6bd}dd{margin:0;text-align:right;font-weight:600}
+.sources{font-size:.875rem;color:#adb7ad;line-height:1.6;margin-top:14px}
+.sources a{color:#d0e4c4}.sources p+p{margin-top:10px}
+.metric,.box{padding:22px}
+.metric b{display:block;font-size:2rem;color:var(--lime);letter-spacing:-1px}
+.metric span{font-size:.95rem;color:#b9c0b8}.box+.box{margin-top:18px}
+.line:last-child{border:0;padding-bottom:0}.box h2{margin-bottom:10px}
+.stats-actions{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero{text-align:center;padding:25px;margin:0 0 22px;border:1px solid #353e32;border-radius:19px;background:linear-gradient(#212b1f,#1a201b)}
+.hero .eyebrow,.hero .actions{justify-content:center}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.hero h1{font-size:2rem}
+.ring{width:138px;height:138px;border-radius:50%;margin:24px auto;display:grid;place-items:center;background:conic-gradient(var(--lime) var(--pct),#3b443b 0)}
+.ring strong{width:120px;height:120px;font-size:2.1rem;letter-spacing:-1.1px;display:grid;place-items:center;border-radius:50%;background:#1e261d}
+.review{display:flex;text-align:left;width:100%;font-weight:600;gap:13px;justify-content:flex-start;border-bottom:1px solid var(--line);padding:14px 0}
+.review:last-child{border:0}.review small{font-size:.9rem;font-weight:400;display:block;margin-top:5px}
+.review .note{margin-left:auto}
+@media(max-width:980px){
+ nav{gap:24px}.bar{height:68px}.photo{height:clamp(230px,38vw,350px)}
+ .option{font-size:1.05rem}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:750px){
+ .bar{height:62px;display:flex;justify-content:space-between;width:92%}
+ .brand{font-size:1.21rem;gap:7px}.brand svg{width:29px;height:32px}
+ .tools{gap:8px}.tool{height:36px;width:36px}
+ nav{position:fixed;bottom:0;left:0;right:0;z-index:3;justify-content:space-around;gap:0;height:calc(62px + var(--inset));padding-bottom:var(--inset);background:#151915fa;border-top:1px solid #30372f;backdrop-filter:blur(15px)}
+ nav button{flex:1;flex-direction:column;font-size:.8rem;gap:3px}
+ nav button[aria-current]:after{display:none}
+ main{padding-top:18px;padding-bottom:calc(86px + var(--inset));width:92%}
+ .option{padding:11px 12px;gap:10px}.key{width:30px;height:30px}
+ .options{gap:10px}.label{gap:6px;font-size:1rem}.score{padding-left:12px;gap:9px}.counts{gap:12px}
+ .mode button{padding:8px 11px;gap:6px}.mode button svg{width:17px;height:17px}
+ .segments{margin:14px 0 16px;gap:4px}.segments span{height:4px}
+ .question{margin:18px 0 14px}h1{letter-spacing:-.65px;font-size:1.52rem}
+ .subtitle{font-size:.94rem}.hints{display:none}
+ .controls{margin-top:9px}.feedback{font-size:.96rem}.feedback .link{display:flex;margin-left:0}
+ .photo{border-radius:14px;height:clamp(195px,48vw,304px)}
+ .frame{inset:12px;background-size:15px 1.5px,1.5px 15px}.tag{left:22px;top:22px;font-size:.74rem}
+ .expand{right:22px;bottom:22px;width:35px;height:35px}
+ .cards,.metrics{gap:9px}.card>span{padding:12px}.card b{font-size:1rem}.card small{font-size:.83rem}
+ .metric,.box{padding:16px}.metric b{font-size:1.6rem}.metric span{font-size:.83rem}
+ .textcase{min-height:160px}.dcontent{padding:18px}.dhead{padding:15px 18px}h2{font-size:1.2rem}
+}
+@media(max-width:570px){
+ .mode{gap:0;padding:3px}.mode button{font-size:.85rem;padding:9px 10px}
+ .score{border-left:none;padding:0;gap:11px;font-size:.87rem;line-height:1.15}.score svg{height:15px;width:15px}.score>span{gap:4px}
+ .counts{align-items:start;flex-direction:column;gap:5px}.label{font-size:.93rem;line-height:1.2}
+ .options{grid-template-columns:1fr;gap:9px}
+ .option{min-height:54px;font-size:1.04rem;border-radius:11px;gap:13px;padding:9px 15px 9px 11px}
+ .key{width:30px;height:30px;font-size:.87rem;border-radius:7px}
+ .radio{width:18px;height:18px}.controls .action{padding:11px 16px}
+ .metrics{grid-template-columns:repeat(3,1fr);gap:6px}.metric{padding:11px 8px}.metric span{font-size:.8rem}.metric b{font-size:1.4rem}
+ .stats-actions>*{width:100%}.hero .actions>*{width:100%}.hero{padding:20px 16px}.hero h1{font-size:1.6rem}
+ .card img{aspect-ratio:1.45}.subhead .mode{width:100%}.subhead .mode button{flex:1}
+ .link{font-size:.89rem}.textcase{padding:19px}.badges span{font-size:.92rem}
+ .dcontent .note{font-size:.87rem}.review{font-size:.94rem}.photo{height:clamp(170px,25svh,230px)}
+}
+@media(max-width:380px){
+ .mode button{padding-inline:9px}.mode:not(.wide) button svg{display:none}
+ .metric span{font-size:.765rem}.card>span{padding:10px}.tag{font-size:.72rem}.option{min-height:48px}
+}
+@media(max-height:730px) and (max-width:570px){
+ .bar{height:54px}main{padding-top:12px}.segments{margin:10px 0 12px}.question{margin:12px 0}h1{font-size:1.32rem}
+ .photo{height:23svh}.option{min-height:46px;padding-block:7px}.options{gap:7px}
+}
+@media(max-height:790px) and (min-width:981px){
+ .bar{height:65px}main{padding-top:20px}.segments{margin:14px 0 16px}.photo{height:32vh}
+ .question{margin:18px 0 14px}h1{font-size:1.72rem}.option{min-height:58px;padding-block:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.choice-row{display:flex;width:100%;align-items:center;gap:inherit}
+.choice-row>span:nth-child(2){min-width:0}
+.multi .checkmark{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1.5px solid #798278;color:#141811}
+.multi .option[aria-pressed=true]:not(:disabled){background:#28351f;border-color:var(--lime)}
+.multi .option[aria-pressed=true]:not(:disabled) .checkmark{background:var(--lime);border-color:var(--lime)}
+.multi .classification{display:block;margin-top:3px;font-size:.85rem;font-weight:500}
+.multi .with-thumb{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;overflow:hidden}
+.with-thumb .choice-row{padding:11px 14px;gap:12px;flex:1}
+.pick-photo{width:100%;height:clamp(102px,17.5vh,183px);object-fit:cover;display:block}
+.multi+.controls .link[data-act=skip]{margin-left:auto}
+.legacy{margin:0 0 18px}
+.controls{scroll-margin-bottom:18px}.multi+.controls .feedback{font-size:.95rem}
+@media(max-width:750px){
+ .controls{scroll-margin-bottom:calc(76px + var(--inset))}
+ .multi+.controls .link[data-act=skip]{margin:0}
+ .multi+.controls .feedback{font-size:.9rem}
+ .multi.visual{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .with-thumb .choice-row{padding:10px;gap:6px;font-size:.96rem}
+ .pick-photo{height:clamp(95px,27vw,144px)}
+ .with-thumb .key{display:none}
+ .with-thumb .status{width:20px;height:20px}
+ .multi .classification{font-size:.8rem}
+}
+@media(max-width:480px){
+ .with-thumb .choice-row{font-size:.93rem;min-height:58px;line-height:1.28}
+ .multi .choice-row>span:nth-child(2){overflow-wrap:normal}
+ .multi.visual .choice-row{align-items:flex-start}
+ .multi.visual .option{position:relative}
+ .with-thumb .checkmark,.with-thumb .status{position:absolute;right:8px;top:8px;background:#151a16da;border:1.5px solid #ecefe7;border-radius:6px;width:24px;height:24px;display:grid;place-items:center}
+ .with-thumb:disabled .status{border:none}
+ .multi+.controls .action{flex-shrink:0}
+ .question h1{text-wrap:balance}
+}
+
+.progress-row{min-height:34px}
+.progress-row .score{border:0;padding:0;gap:18px}
+@media(max-width:570px){
+ .progress-row{min-height:26px}
+ .progress-row .label{font-size:1.02rem}
+ .progress-row .score{font-size:.98rem;gap:14px}
+ .progress-row .score svg{width:18px;height:18px}
+}
+
+.categories{margin:0 0 18px;border:1px solid #ffffff30;border-radius:12px;padding:12px 14px}
+.categories summary{cursor:pointer;font-weight:600}
+.categories[open] summary{margin-bottom:10px}
+#selectedCats{color:#c0f466}
+.scenario{border:1px solid #40513c;border-radius:18px;background:linear-gradient(105deg,#20291f 30%,#29392388),linear-gradient(#809c6512 1px,transparent 1px),linear-gradient(90deg,#809c6512 1px,transparent 1px),#192119;background-size:auto,24px 24px,24px 24px,auto;padding:clamp(19px,4vw,36px);margin-bottom:18px}
+.scenario .eyebrow{justify-content:space-between}.scenario svg{width:25%;max-width:160px}
+.scenario h1{margin:16px 0 0;font-size:clamp(1.27rem,3vw,1.94rem);line-height:1.24;letter-spacing:-.025em;text-wrap:pretty}
+.caution{color:var(--muted);font-size:.83rem;margin:24px 0 0;text-align:center}
+.handbook summary{cursor:pointer;font-weight:650}.handbook summary b{color:var(--lime);margin:0 10px;font-size:1.25rem}.dcontent p{margin:14px 0}.handbook .review{grid-template-columns:20px 1fr}
+a{color:var(--lime)}.option .choice-row{min-width:0}
+@media(max-width:620px){.scenario .eyebrow{font-size:.68rem;letter-spacing:1px}.scenario h1{margin-top:10px}.scenario{margin-bottom:12px;padding:16px}.controls:has(.feedback){align-items:stretch;flex-direction:column;gap:7px}.caution{margin-top:12px}.controls #next{width:100%}}
+
+</style>
+</head>
+<body>
+<canvas id="contours" aria-hidden="true"></canvas>
+<header>
+<div class="bar">
+<button class="brand" data-page="play" aria-label="MARCH Квіз, до квізу"><svg width="39" height="39" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M14 3h12v11h11v12H26v11H14V26H3V14h11Z"/></svg><span>MARCH<em>КВІЗ</em></span></button>
+<nav aria-label="Розділи">
+<button data-page="play"><i data-icon="target"></i>Квіз</button>
+<button data-page="guide"><i data-icon="book"></i>Довідник</button>
+<button data-page="stats"><i data-icon="stat"></i>Статистика</button>
+</nav>
+<div class="tools"><button id="sound" class="tool" data-act="sound"></button><button class="tool" data-act="settings" aria-label="Налаштування квізу" title="Налаштування квізу"><i data-icon="gear"></i></button></div>
+</div>
+</header>
+<main id="main"></main>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<noscript>Для роботи квізу ввімкніть JavaScript у браузері.</noscript>
+<script>
+'use strict';
+const topics={M:'Масивна кровотеча',A:'Прохідність дихальних шляхів',R:'Дихання та травми грудної клітки',C:'Кровообіг і шок',H:'Гіпотермія та травма голови'};
+const source='https://www.naemt.org/docs/default-source/tccc/tccc-guidelines-_-updated-may-2026.pdf';
+const entries={};
+function add(id,section,name,answer,b,c,d,why){
+ entries[id]={id,t:id[0],section,name,answer,options:[answer,b,c,d],why}
+}
+add('M1',3,'В укритті поранений говорить, з рани стегна стрімко витікає кров. Яка дія першочергова?','Зупинити масивну кровотечу турнікетом','Перевірити зіниці','Порахувати частоту дихання','Виміряти температуру','Загрозливу для життя кровотечу з кінцівки, де можна застосувати турнікет, зупиняють негайно.');
+add('M2',3,'У відносно безпечному місці рану гомілки добре видно. Де вперше накласти турнікет, якщо до коліна достатньо місця?','На шкіру на 5–7,5 см вище рани','На шкіру нижче рани','На одяг поверх рани','Безпосередньо на коліно','У фазі Tactical Field Care турнікет накладають на шкіру на 2–3 дюйми вище джерела кровотечі, у напрямку до тулуба.');
+add('M3',3,'Перший турнікет максимально затягнули, але кровотеча з кінцівки триває. Що робити?','Накласти другий поруч із першим','Замінити перший еластичним бинтом','Дочекатися евакуації','Послабити перший для огляду','Другий турнікет накладають поряд із першим і перевіряють, чи припинилася кровотеча.');
+add('M4',3,'Після тампонування рани марлею Combat Gauze скільки часу щонайменше утримувати прямий тиск за TCCC?','3 хвилини','30 секунд','1 хвилину','10 секунд','Для Combat Gauze потрібно щонайменше три хвилини безперервного тиску. Потім перевіряють, чи зупинилася кровотеча.');
+add('M5',3,'Одну масивну кровотечу зупинено. Що ще потрібно зробити на етапі M?','Перевірити, чи є інші джерела кровотечі','Визначити розмір зіниць','Оцінити пам’ять пораненого','Записати лише першу рану','Під час огляду шукають і контролюють усі джерела масивної кровотечі.');
+add('A1',4,'Масивну кровотечу зупинено. Що перевіряють далі за MARCH?','Чи вільно повітря проходить дихальними шляхами','Чи є пульс на зап’ястку','Чи є ознаки переохолодження','Чи однакові зіниці','На етапі A перевіряють прохідність дихальних шляхів. Оцінка дихання і травм грудної клітки йде слідом.');
+add('A2',4,'Поранений із травмою обличчя при свідомості. Йому легше дихати сидячи з нахилом уперед. Як діяти?','Дозволити залишитися в цьому положенні','Обов’язково покласти на спину','Змусити відкинутися назад','Притиснути підборіддя до грудей','Людина при свідомості може сама обрати положення, у якому найкраще підтримує прохідність дихальних шляхів.');
+add('A3',4,'Поранений непритомний, самостійно нормально дихає, ознак травми хребта немає. Яке положення рекомендує TCCC?','Стабільне бокове','Сидячи без опори','На спині з підборіддям на грудях','Лежачи обличчям униз','У стабільному боковому положенні голову дещо відхиляють назад, а підборіддя відводять від грудей. Постійно контролюють дихання.');
+add('A4',4,'Після травми обличчя дихальні шляхи поки прохідні. Коли знову їх перевіряти?','Часто й за кожної зміни стану','Лише перед передачею медикам','Тільки після втрати свідомості','Лише на прохання пораненого','Кров або наростання набряку можуть з часом перекрити дихальні шляхи. При загрозі обструкції негайно залучіть медика.');
+add('A5',4,'Під час огляду в роті накопичується кров і заважає проходженню повітря. До якого етапу слід негайно повернутися?','A — прохідність дихальних шляхів','R — огляд грудної клітки','C — оцінка кровообігу','H — захист від холоду','Перешкода проходженню повітря потребує негайного відновлення прохідності дихальних шляхів у межах підготовки та допомоги медика.');
+add('R1',5,'Виявлено відкриту рану грудної клітки, яка всмоктує повітря. Що обрати насамперед?','Оклюзійну наліпку з клапаном','Еластичний бинт навколо грудей','Суху марлю без герметизації','Турнікет для кінцівок','Відкриту рану грудної клітки негайно закривають клапанною оклюзійною наліпкою і далі стежать за диханням.');
+add('R2',5,'Клапанної наліпки немає. Чим за TCCC закрити відкриту рану грудної клітки?','Безклапанною оклюзійною наліпкою','Звичайною косинкою','Пухким шаром вати','Лише сітчастим бинтом','За відсутності клапанної наліпки застосовують безклапанну. Потрібно пильно стежити за ознаками напруженого пневмотораксу.');
+add('R3',5,'Після значної травми тулуба задишка стрімко наростає. Яке небезпечне ускладнення слід запідозрити?','Напружений пневмоторакс','Легке зневоднення','Ізольований перелом пальця','Поверхневе обмороження','Прогресуюча дихальна недостатність після такої травми вимагає негайної переоцінки й допомоги медика.');
+add('R4',5,'За яких станів показники пульсоксиметра можуть бути оманливими?','Шок або виражена гіпотермія','Лише при травмі вуха','Тільки при переломі ребра','При будь-якій подряпині','При шоку й значному переохолодженні показник SpO₂ може бути ненадійним. Враховуйте також клінічні ознаки.');
+add('R5',5,'Після герметизації рани грудної клітки задишка посилюється. Що це означає для подальшої оцінки?','Слід негайно переоцінити дихання й залучити медика','Можна перейти до огляду суглобів','Досить записати час наклеювання','Стан можна перевірити вже після евакуації','Можливий напружений пневмоторакс. За такої підозри TCCC передбачає підняття краю або зняття наліпки для випуску повітря. Дійте за своїм протоколом.');
+add('C1',6,'Яка зміна пульсу після крововтрати вказує на можливий геморагічний шок?','Слабкий або відсутній пульс на зап’ястку','Чіткий пульс на обох зап’ястках','Пульс добре відчутний нижче рани без турнікета','Пульс легко знайти без натиску','Оцінюють пульс на променевій артерії неушкодженої руки та стан свідомості.');
+add('C2',6,'Після крововтрати поранений дезорієнтований, ознак травми мозку немає. Про що слід подумати насамперед?','Геморагічний шок','Звичайна втома','Локальний забій','Тимчасове погіршення слуху','Зміна свідомості без травми мозку може свідчити про шок. Негайно залучіть медика та повторно перевірте контроль кровотечі.');
+add('C3',6,'Де фіксують час накладання кожного турнікета?','На турнікеті та в картці пораненого','Лише в телефоні','Лише на зовнішній упаковці','Тільки у звіті після евакуації','Час чітко позначають стійким маркером на кожному турнікеті й записують у картці TCCC.');
+add('C4',6,'Ампутації немає. Які дві ознаки підтверджують ефективність турнікета на кінцівці?','Кровотеча зупинилась і нижче турнікета немає пульсу','Біль зменшився й пульс збережений','Кровотеча сповільнилась і шкіра тепла','Пов’язка суха й пульс нижче турнікета сильний','Під час повторної оцінки перевіряють і рану, і пульс нижче турнікета. За збереженого пульсу потрібна корекція.');
+add('C5',6,'Після тимчасового поліпшення ознаки шоку повернулися. Що слід повторно перевірити без зволікання?','Чи всі зовнішні кровотечі досі зупинені','Чи правильно записано прізвище','Лише колір зіниць','Тільки температуру довкілля','Повторно перевірте всі засоби зупинки кровотечі. Повідомте медика про погіршення.');
+add('H1',7,'Коли починати захист від втрати тепла після тяжкої травми?','Якомога раніше, паралельно з іншою допомогою','Коли з’явиться сильне тремтіння','Лише після прибуття транспорту','Тільки після вимірювання температури','Запобігайте втраті тепла з перших можливих хвилин, не затримуючи усунення безпосередніх загроз життю.');
+add('H2',7,'Пораненого вкрили зверху, але він лежить на холодному бетоні. Чого бракує?','Ізоляційного шару під тілом','Ще однієї тонкої плівки лише зверху','Відкритих для огляду ніг','Вентиляції під ковдрою','Каремат або інша теплоізоляція між тілом і холодною поверхнею зменшує втрату тепла.');
+add('H3',7,'В укритті є сухий одяг. Що зробити з мокрим одягом пораненого, якщо це безпечно?','Замінити на сухий та захистити від вітру','Залишити мокрим до кінця евакуації','Зняти й залишити тіло відкритим','Сушити на тілі потоком повітря','За можливості замініть мокрі речі на сухі. Мінімізуйте час, протягом якого тіло залишається відкритим.');
+add('H4',7,'Як уникнути опіку під час активного зігрівання?','Відокремити джерело тепла від шкіри шаром тканини','Притиснути грілку до голої шкіри','Туго обгорнути тулуб нагрівачем','Покласти нагрівач просто на рану','Активні джерела тепла не повинні торкатися шкіри. Дотримуйтеся інструкції виробника.');
+add('H5',8,'За підозри на тяжку черепно-мозкову травму яких двох станів особливо важливо уникати?','Нестачі кисню та низького артеріального тиску','Спраги й сухості губ','Втоми та болю в м’язах','Шуму у вухах і захриплості','Гіпоксемія та гіпотензія можуть поглибити ушкодження мозку. Потрібні термінова допомога медика й евакуація.');
+
+const asmSource='https://tccc.org.ua/guide/introduction-to-tccc-asm-speaker-notes';
+function reference(e){
+ return typeof e.section==='string'
+   ? [asmSource,'TCCC ASM · слайд '+e.section]
+   : [source,'TCCC 2026 · Tactical Field Care, § '+e.section]
+}
+add('M6','14','Штанина швидко просочується кров’ю, під ногою росте калюжа. Струменя не видно. Як оцінити ситуацію?','Підозрювати масивну кровотечу й негайно діяти','Вважати кровотечу незначною без струменя','Спершу визначити колір крові','Чекати на зміну свідомості','Швидке накопичення крові під пораненим достатнє для підозри на загрозливу кровотечу. Одяг може приховувати джерело.');
+add('M7','14','Яка зміна після накладання тиснучої пов’язки потребує негайної перевірки контролю кровотечі?','Пляма свіжої крові швидко збільшується','Видно невелику суху пляму без змін','Залишився слід крові на знятому одязі','На рукавичках рятувальника засохла кров','Наростання свіжого просочування вказує на можливу триваючу кровотечу. Негайно перевірте рану й посильте контроль кровотечі.');
+add('M8',3,'Травматична ампутація гомілки. Зараз крові небагато. Яка дія передбачена TCCC?','Накласти турнікет на ушкоджену кінцівку','Чекати появи пульсуючого струменя','Обмежитися сухою серветкою','Відкласти рішення до появи ознак шоку','Травматична ампутація кінцівки сама по собі є показанням до накладання турнікета, навіть коли видима кровотеча невелика.');
+add('A6','22','Поранений чітко називає своє ім’я, але скаржиться на задишку. Що можна встановити за його мовленням?','Повітря зараз проходить, дихання ще треба оцінити','Насичення крові киснем нормальне','Травму грудної клітки виключено','Подальший контроль дихання зайвий','Щоб говорити, потрібен потік повітря. Однак мовлення не показує, наскільки ефективно людина дихає.');
+add('A7','22','Непритомний поранений видає гучні звуки, схожі на хропіння. Що перевірити негайно після контролю масивної кровотечі?','Чи не перекриті частково дихальні шляхи','Чи не знизився слух','Чи не почалося тремтіння','Чи однакові зіниці','Хропіння або булькання в непритомної людини може свідчити про перешкоду руху повітря. Негайно оцініть прохідність дихальних шляхів і залучіть медика.');
+add('A8','22','Підозрюєте сторонній предмет у роті пораненого. Яке правило діє під час огляду?','Видаляти лише видимий і доступний предмет','Провести пальцем наосліп за язиком','Проштовхнути предмет глибше','Дати непритомному води','Пошук пальцями наосліп може погіршити обструкцію. Негайно залучіть медика, якщо прохідність порушена.');
+add('R6','26','Під час огляду виявили осколкову рану спереду на грудях. Де ще шукати ушкодження, коли це безпечно?','На решті грудної клітки, зокрема на спині','Лише поруч із видимим отвором','Тільки на передній поверхні з іншого боку','Лише навколо ключиць','Інші отвори можуть залишитися поза полем зору. Огляньте грудну клітку спереду і ззаду, не затримуючи допомогу при вже виявленій загрозі.');
+add('R7','26','Після сильного удару грудьми в ДТП пораненому важко дихати. Шкіра ціла. Який висновок обґрунтований?','Можлива небезпечна тупа травма грудної клітки','Ціла шкіра виключає ушкодження легень','Задишку достатньо пояснити хвилюванням','Огляд потрібен лише за появи крові','Сильний удар здатен ушкодити органи грудної клітки без відкритої рани. Порушення дихання потребує термінової оцінки медиком.');
+add('R8','26','Яку дію слід виключити при відкритій проникаючій рані грудної клітки?','Заповнення ранового каналу гемостатичною марлею','Оцінку дихання в динаміці','Пошук інших отворів на тулубі','Передачу інформації медику','Проникаючу рану грудної клітки не тампонують. Для такої рани TCCC передбачає оклюзійну наліпку та подальший контроль дихання.');
+add('C6','28','Після значної крововтрати поранений поки відповідає на питання. Яка сукупність ознак посилює підозру на шок?','Холодна липка шкіра та часте дихання','Тепла суха шкіра та рівне дихання','Лише біль під час руху пальця','Лише локальний синець біля рани','Збережена здатність відповідати не виключає шоку. Оцініть також свідомість, пульс на зап’ястку та контроль кровотечі.');
+add('C7','28','В одного пораненого є турнікет на нозі й затампонована рана під тиснучою пов’язкою на іншій ділянці. Що перевіряти повторно?','Обидва місця зупинки кровотечі','Тільки турнікет','Тільки тиснучу пов’язку','Лише ту рану, яка болить сильніше','Кожен засіб зупинки кровотечі потребує повторної оцінки. Ефективність одного засобу нічого не говорить про стан іншої рани.');
+add('C8',6,'Поранений має ознаки геморагічного шоку. Чи можна зараз замінювати ефективний турнікет тиснучою пов’язкою?','Ні, шок виключає таку заміну','Так, якщо минуло 30 хвилин','Так, якщо поранений просить через біль','Так, якщо пов’язка вже підготовлена','Відсутність шоку є однією з обов’язкових умов конверсії. Залиште ефективний турнікет на місці й терміново залучіть медика.');
+add('H6','29','У спекотний день поранений втратив багато крові. Чи потрібно запобігати втраті тепла?','Так, навіть за високої температури повітря','Лише після заходу сонця','Лише якщо промок одяг','Тільки після появи тремтіння','Тяжка крововтрата створює ризик гіпотермії навіть у спеку. Зменшуйте втрати тепла з урахуванням умов і стану людини.');
+add('H7','29','Чому охолодження тіла може ускладнити зупинку кровотечі?','Погіршується згортання крові','Кров починає згортатися швидше','Зникає потреба у прямому тиску','Знижується лише чутливість до болю','Крововтрата сприяє охолодженню, а порушення згортання через холод може посилити кровотечу.');
+add('H8',7,'Пораненого перевозять на відкритій платформі під дощем. Під ним уже є каремат. Що додати для збереження тепла?','Сухий утеплювач і зовнішній захист від опадів та вітру','Лише ще один каремат знизу','Тільки суху марлю на відкриті ділянки','Залишити мокру ковдру без зовнішнього захисту','Під час евакуації важливо захистити утеплювач від намокання та вітру. Зберігайте доступ до дихальних шляхів для спостереження.');
+
+const icons={
+  tick:'<path d="m5 12 4.5 4.5L19 7" stroke-width="3"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/>',
+  book:'<path d="M12 6C9 4 6 4 2 4.7v14C6 18 9 18 12 20c3-2 6-2 10-1.3v-14C18 4 15 4 12 6Zm0 0v14"/>',
+  stat:'<path d="M4 19v-6m8 6V4m8 15V8" stroke-width="2.8"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="m9.4 3 .5-1h4.2l.7 2.4 2.2 1.3 2.5-.5 2.1 3.6-1.8 1.9v2.6l1.8 1.9-2.1 3.6-2.5-.5-2.2 1.3-.7 2.4H9.9l-.7-2.4L7 18.3l-2.5.5-2.1-3.6 1.8-1.9v-2.6L2.4 8.8l2.1-3.6 2.5.5 2.2-1.3Z"/>',
+  sound:'<path d="M11 4 5.8 9H2v6h3.8l5.2 5V4Zm4.3 4a6 6 0 0 1 0 8m3.5-11.5a11 11 0 0 1 0 15"/>',
+  silent:'<path d="M11 4 5.8 9H2v6h3.8l5.2 5V4Zm5 5 6 6m0-6-6 6"/>',
+  photo:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 19 5-5 2 2 5-6 5 6"/>',
+  text:'<path d="M4 7V4h16v3m-8-2v15m-4 0h8"/>',
+  check:'<circle cx="12" cy="12" r="9.5"/><path d="m8 12 2.8 2.8 5.5-5.5"/>',
+  x:'<circle cx="12" cy="12" r="9.5"/><path d="m9 9 6 6m-6 0 6-6"/>',
+  zoom:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>',
+  skip:'<path d="m5 5 10 7L5 19V5Zm14 0v14"/>',
+  close:'<path d="m6 6 12 12M6 18 18 6"/>',
+  search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+  again:'<path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 1 6"/>',
+  keyboard:'<rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2M5 12h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2M8 15.5h8"/>'
+};
+const icon=(key,n=20)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
+const $=q=>document.querySelector(q);
+const main=$('#main'),modal=$('#modal');
+document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
+const storageKey='marchquiz_ua_1';
+const blankStats=()=>({rounds:0,total:0,correct:0,skipped:0,topics:{},missed:[],history:[]});
+const defaultSize=10;
+let state={sound:false,size:defaultSize,types:Object.keys(topics),stats:blankStats(),defaultsVersion:2};
+let persisted=true;
+
+function mix(items){
+ const a=[...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+const pool=types=>Object.values(entries).filter(e=>types.includes(e.t));
+const capacity=types=>pool(types).length;
+const makeQuestion=e=>({id:e.id,t:e.t,choices:mix(e.options),answer:e.answer});
+function newDeck(types,size,first=false){
+ const groups=types.map(t=>mix(pool([t])));
+ if(first)groups[0].sort((a,b)=>Number(b.id==='M1')-Number(a.id==='M1'));
+ const list=[];
+ while(groups.some(g=>g.length))for(const g of (first&&!list.length?groups:mix(groups)))if(g.length)list.push(makeQuestion(g.shift()));
+ return list.slice(0,size)
+}
+function validQuestion(q){
+ const e=entries[q.id];
+ return e&&e.t===q.t&&e.answer===q.answer&&q.choices.length===4&&e.options.every(c=>q.choices.includes(c))
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(storageKey));
+ if(saved?.stats&&saved.types?.length&&saved.types.every(t=>Object.hasOwn(topics,t)))state=saved;
+ state.stats.missed=state.stats.missed.filter(k=>entries[k.split('-')[0]])
+}catch{persisted=false}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));persisted=true}catch{persisted=false}}
+let page='play',search='',audioCtx,settings;
+
+let round=state.round;
+function start(deck,review=false){
+ round=state.round={deck:deck||newDeck(state.types,state.size),idx:0,record:[],review,done:false};
+ save()
+}
+if(!round?.deck?.length||!round.deck.every(validQuestion))start(newDeck(state.types,state.size,true));
+function tone(positive){
+ if(!state.sound)return;
+ try{
+   audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
+   if(audioCtx.state==='suspended')audioCtx.resume();
+   const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
+   o.type='sine';o.frequency.setValueAtTime(positive?690:230,t);o.frequency.exponentialRampToValueAtTime(positive?1010:130,t+.115);
+   g.gain.setValueAtTime(.0002,t);g.gain.exponentialRampToValueAtTime(.065,t+.012);g.gain.exponentialRampToValueAtTime(.0002,t+.15);
+   o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(t+.155)
+ }catch{}
+}
+function updateSound(){
+ const b=$('#sound');b.setAttribute('aria-pressed',state.sound);b.title=state.sound?'Вимкнути звук':'Увімкнути звук';b.setAttribute('aria-label',b.title);b.innerHTML=icon(state.sound?'sound':'silent',21)
+}
+const pct=(n,total)=>total?Math.round(100*n/total)+'%':'—';
+const current=()=>round.deck[round.idx];
+const countRight=()=>round.record.filter(r=>r.ok).length;
+
+function prompt(q){
+ return `<section class="scenario"><div class="eyebrow">Тактична медицина · TCCC
+ <svg viewBox="0 0 160 32" aria-hidden="true"><path d="M0 17h43l6-5 5 5h12l5 11L79 2l7 23 5-8h14l6-6 7 6h42" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+ <h1 tabindex="-1">${entries[q.id].name}</h1></section>`
+}
+function option(q,r,c,i){
+ const correct=q.answer===c,status=!r?'':correct?'right':r.choice===c?'wrong':'';
+ return `<button class="option ${status}" data-pick="${i}" ${r?'disabled':''}><span class="choice-row"><span class="key">${i+1}</span><span>${c}</span><span class="status ${status?'':'radio'}">${status?icon(correct?'check':'x',22):''}</span></span></button>`
+}
+function quiz(){
+ if(round.done)return results();
+ const {idx,deck,record}=round,q=current(),r=record[idx],good=countRight(),n=deck.length;
+ const score=`<div class="score"><span class="ok" aria-label="Правильно ${good}" title="Правильно">${icon('check',19)}${good}</span><span class="no" aria-label="Помилки й пропуски ${record.length-good}" title="Помилки й пропуски">${icon('x',19)}${record.length-good}</span></div>`;
+ const progress=deck.map((_,i)=>`<span class="${record[i]?record[i].ok?'passed':'miss':i===idx?'now':''}"></span>`).join('');
+ const opts=q.choices.map((c,i)=>option(q,r,c,i)).join('');
+
+ const hint=`<div class="hints">${icon('keyboard')} <kbd>1–4</kbd> обрати відповідь</div>`;
+ const skip=`<button class="link" data-act="skip">Пропустити ${icon('skip',17)}</button>`;
+ const foot=r?`<div class="feedback" role="status"><b class="${r.ok?'ok':'no'}">${r.ok?'Правильно!':r.choice===null?'Пропущено.':'Помилка.'}</b> ${entries[q.id].why} <button class="link" data-info="${q.id}">Розбір</button></div><button id="next" class="action" data-act="next">${idx+1===n?'Результат':'Далі'}</button>`:hint+skip;
+ main.innerHTML=`<div class="row progress-row"><div class="label">${round.review?'Повтор':'Питання'} ${idx+1} <small>з ${n}</small></div>${score}</div>
+ <div class="segments ${n>20?'long':''}" aria-hidden="true">${progress}</div>${prompt(q)}<div class="options ">${opts}</div><div class="controls">${foot}</div><p class="caution">Для навчання у фазі відносної безпеки. Практичні навички відпрацьовуйте з інструктором.</p>`
+}
+function answer(i){
+ if(round.done||round.record[round.idx])return;
+
+ const q=current(),choice=i===-1?null:q.choices[i];
+ if(choice===undefined)return;
+ const ok=choice===q.answer;
+ round.record.push({choice,ok});
+ const st=state.stats,topic=st.topics[q.t]??={n:0,right:0};
+ st.total++;topic.n++;
+ const key=q.id+'-'+q.t;
+ st.missed=st.missed.filter(item=>item!==key);
+ if(ok){st.correct++;topic.right++}else{st.missed.push(key);if(choice===null)st.skipped++}
+ if(choice!==null)tone(ok);
+ save();quiz();
+ $('#next').focus({preventScroll:true});$('.controls').scrollIntoView({block:'nearest'})
+}
+function next(){
+ if(round.done||!round.record[round.idx])return;
+ if(round.idx+1===round.deck.length){
+   round.done=true;state.stats.rounds++;
+   state.stats.history.unshift({n:round.deck.length,yes:countRight(),at:Date.now(),review:round.review});
+   state.stats.history=state.stats.history.slice(0,8)
+ }else round.idx++;
+ save();go('play')
+}
+function results(){
+ const good=countRight(),n=round.deck.length,percent=pct(good,n);
+ main.innerHTML=`<section class="hero"><div class="eyebrow">${icon('target')} Раунд завершено</div><div class="ring" style="--pct:${percent}"><strong>${percent}</strong></div><h1 tabindex="-1">${good===n?'Усе правильно!':'Правильно '+good+' з '+n}</h1><div class="actions">${good<n?'<button class="action" data-act="retry">Повторити помилки ('+(n-good)+')</button>':''}<button class="${good<n?'secondary':'action'}" data-act="new">${icon('again')} Новий раунд</button></div></section>
+ <section class="box"><h2>Розбір відповідей</h2>${round.deck.map((q,i)=>{
+    const r=round.record[i];
+    return `<button data-info="${q.id}" class="review"><span class="${r.ok?'ok':'no'}">${icon(r.ok?'check':'x')}</span><span>${entries[q.id].name+' · '+topics[q.t]}<small>${r.ok?'':'<span class="no">'+(r.choice||'Пропущено')+' · </span>'}<span class="ok">${q.answer}</span></small></span>${icon('book',17)}</button>`
+ }).join('')}</section>`
+}
+
+function stats(){
+ const s=state.stats;
+ main.innerHTML=`<h1 tabindex="-1">Статистика</h1><p class="subtitle">${persisted?'Результати зберігаються в цьому браузері.':'У цьому браузері результати доступні до закриття сторінки.'}</p>
+ <div class="metrics">${[[s.rounds,'Раундів'],[s.total,'Запитань'],[pct(s.correct,s.total),'Точність']].map(([n,title])=>`<div class="metric"><b>${n}</b><span>${title}</span></div>`).join('')}</div>
+ ${s.legacyCount?'<p class="note legacy">Загальна статистика враховує також відповіді на вилучені запитання попередньої версії.</p>':''}
+ <section class="box"><h2>Правильні відповіді за темами</h2>${Object.entries(topics).map(([k,name])=>{const t=s.topics[k];return `<div class="line"><span>${name}</span><b>${t?t.right+' з '+t.n:'—'}</b></div>`}).join('')}</section>
+ ${s.history.length?`<section class="box"><h2>Останні раунди</h2>${s.history.map(r=>`<div class="line"><span>${new Date(r.at).toLocaleString('uk-UA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${r.review?' · повтор':''}</span><b>${r.yes} з ${r.n} · ${pct(r.yes,r.n)}</b></div>`).join('')}</section>`:''}
+ <div class="stats-actions">${s.missed.length?`<button class="action" data-act="missed">Повторити помилки (${s.missed.length})</button>`:`<button class="action" data-page="play">До квізу</button>`} ${s.total?'<button class="link" data-act="reset">Очистити статистику</button>':''}</div>`
+}
+function dialog(title,html,zoom=false){
+ if(modal.open)modal.close();
+ modal.className=zoom?'zoom':'';
+ const close=`<button class="close" aria-label="Закрити" data-act="close">${icon('close')}</button>`;
+ modal.innerHTML=zoom?`<span hidden id="modal-title">${title}</span>${close}${html}`:`<div class="row dhead"><h2 id="modal-title">${title}</h2>${close}</div><div class="dcontent">${html}</div>`;
+ modal.showModal();modal.scrollTop=0
+}
+const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+
+function details(e){
+ dialog(e.t+' · '+topics[e.t],`<h3>${e.name}</h3><p class="ok">${e.answer}</p><p>${e.why}</p><p>${link(...reference(e))}</p>`)
+}
+function guide(){
+ main.innerHTML=`<h1 tabindex="-1">Довідник MARCH</h1><p class="subtitle">Допомога в умовах відносної безпеки. Залучіть медика якомога раніше. Дійте в межах своєї підготовки та протоколу підрозділу.</p>
+ ${Object.entries(topics).map(([t,title])=>`<details class="box handbook"><summary><b>${t}</b> ${title}</summary>${pool([t]).map(e=>`<button class="review" data-info="${e.id}">${icon('book',16)}<span>${e.name}<small class="ok">${e.answer}</small></span></button>`).join('')}</details>`).join('')}
+ <p class="subtitle">${link(source,'Настанови TCCC 2026 · PDF ↗')} · ${link(asmSource,'Курс TCCC ASM українською ↗')} · Навчальний матеріал. Квіз не замінює практичного курсу.</p>`
+}
+function configure(){
+ settings={size:state.size,types:state.types.slice()};
+ dialog('Налаштування квізу',`<fieldset><legend>Запитань у раунді</legend><div class="mode wide">${[5,10,20,999].map(n=>`<button data-size="${n}" aria-pressed="${n===settings.size}">${n===999?'Усі':n}</button>`).join('')}</div></fieldset><fieldset><legend>Теми</legend>${Object.entries(topics).map(([k,title])=>`<label class="check"><input type="checkbox" value="${k}" ${settings.types.includes(k)?'checked':''}>${title}</label>`).join('')}</fieldset><p class="note" id="amount" aria-live="polite"></p><button class="action full" id="start" data-act="apply">Почати новий раунд</button>`);
+ modal.querySelectorAll('input').forEach(el=>el.onchange=updateConfig);updateConfig()
+}
+function updateConfig(){
+ settings.types=Array.from(modal.querySelectorAll('input:not(.cat):checked'),e=>e.value);
+ const available=capacity(settings.types);
+ $('#amount').textContent=available?'У цьому раунді буде '+Math.min(settings.size,available)+' із '+available+' доступних запитань. '+(!round.done&&round.record.length?'Поточний раунд завершиться без підсумку.':''):'Оберіть хоча б одну тему.';
+ $('#start').disabled=!available
+}
+function go(to){
+ page=to;
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.page===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ ({play:quiz,guide,stats})[page]();window.scrollTo(0,0);
+ main.querySelector('h1')?.focus({preventScroll:true})
+}
+function missed(){
+ const list=state.stats.missed.map(k=>{const [id,t]=k.split('-');return makeQuestion(entries[id],t)});
+ if(!list.length)return;
+ start(mix(list),true);go('play')
+}
+const actions={
+ close:()=>modal.close(),settings:configure,skip:()=>answer(-1),next,
+ sound(){state.sound=!state.sound;save();updateSound();tone(true)},
+ new(){start();go('play')},
+ apply(){if(!capacity(settings.types))return;Object.assign(state,settings);modal.close();start();go('play')},
+ retry(){const repeat=round.deck.filter((q,i)=>!round.record[i].ok).map(q=>makeQuestion(entries[q.id],q.t));if(repeat.length){start(mix(repeat),true);go('play')}},
+ missed(){if(!round.done&&round.record.length)dialog('Повторити помилки?',`<p class="note">Це замінить поточний раунд. Надані відповіді залишаться в статистиці.</p><button class="action full" data-act="repeat">Почати повторення</button>`);else missed()},
+ repeat(){modal.close();missed()},
+ reset(){dialog('Очистити статистику?',`<p class="note">Історію, помилки та прогрес поточного раунду буде видалено в цьому браузері. Налаштування збережуться.</p><button class="secondary full" data-act="clear">Очистити</button>`)},
+ clear(){state.stats=blankStats();modal.close();start();go('stats')}
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const d=b.dataset;
+ if(d.page)return go(d.page);
+ if(d.pick!=null)return answer(+d.pick);
+ if(d.info)return details(byId[d.info]);
+ if(d.size){settings.size=+d.size;modal.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',el===b));updateConfig();return}
+ if(d.act)actions[d.act]()
+});
+modal.addEventListener('click',e=>{
+ if(e.target!==modal)return;
+ const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()
+});
+document.addEventListener('keydown',e=>{
+ if(modal.open||page!=='play'||round.done||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ if(/^[1-4]$/.test(e.key)){e.preventDefault();answer(+e.key-1)}
+ if(e.key==='Enter'&&round.record[round.idx]&&e.target.tagName!=='BUTTON'){e.preventDefault();next()}
+});
+function landscape(){
+ const c=$('#contours'),ctx=c.getContext('2d');if(!ctx)return;
+ const w=innerWidth,h=innerHeight,scale=Math.min(1.5,devicePixelRatio||1);
+ c.width=w*scale;c.height=h*scale;
+ if(w<750)return;
+ ctx.scale(scale,scale);ctx.lineWidth=.9;
+ const step=6,cols=Math.ceil(w/step),rows=Math.ceil(h/step);
+ function field(x,y){
+   x+=23*Math.sin(y/83)+8*Math.sin(x/27+y/42);y+=26*Math.cos(x/108)+10*Math.sin(y/42-x/28);
+   return 2.5*Math.sin(x/107-y/269)+2.1*Math.cos(y/163+x/95)+1.3*Math.cos(x/56-y/84)+.31*Math.sin(x/42+y/33)+.1*Math.cos(x/22-y/21)
+ }
+ const v=Array.from({length:rows+1},(_,y)=>Array.from({length:cols+1},(_,x)=>field(x*step,y*step)));
+ for(let i=-24;i<25;i++){
+   const a=i*.31;
+   ctx.strokeStyle=i%5===0?'#3b493751':'#3f503c39';ctx.beginPath();
+   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+     if(x>.32*cols&&x<.68*cols)continue;
+     const p=v[y][x],q=v[y][x+1],r=v[y+1][x+1],s=v[y+1][x];
+     const pts=[];
+     if((p<a)!==(q<a))pts.push([x+(a-p)/(q-p),y]);
+     if((q<a)!==(r<a))pts.push([x+1,y+(a-q)/(r-q)]);
+     if((s<a)!==(r<a))pts.push([x+(a-s)/(r-s),y+1]);
+     if((p<a)!==(s<a))pts.push([x,y+(a-p)/(s-p)]);
+     for(let j=0;j<pts.length;j+=2){ctx.moveTo(pts[j][0]*step,pts[j][1]*step);ctx.lineTo(pts[j+1][0]*step,pts[j+1][1]*step)}
+   }ctx.stroke()
+ }
+}
+let resizeTimer;
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(landscape,180)});
+updateSound();go('play');landscape();
+
+
+const release=1798212091954;
+function installUpdates(){
+ const current=new URL(location.href);
+ if(current.searchParams.has('v')){
+   current.searchParams.delete('v');
+   history.replaceState(history.state,'',current.href)
+ }
+ let checking=false,latest=release;
+ async function check(){
+   if(checking||document.hidden||!navigator.onLine)return;
+   checking=true;
+   try{
+     const response=await fetch('./version.json?check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});
+     if(!response.ok)return;
+     const info=await response.json();
+     if(Number.isSafeInteger(info.release))latest=Math.max(latest,info.release);
+     if(latest<=release||document.hidden||modal.open||!persisted||document.activeElement?.tagName==='INPUT')return;
+     const next=new URL(current);
+     next.searchParams.set('v',latest);
+     // A stale edge must not cause a continuous reload loop.
+     const key='marchquiz_retry_'+latest;
+     if(Date.now()-Number(sessionStorage.getItem(key))<90000)return;
+     sessionStorage.setItem(key,String(Date.now()));
+     location.replace(next.href)
+   }catch{/* Retain the current round while offline. */}
+   finally{checking=false}
+ }
+ document.addEventListener('visibilitychange',check);
+ window.addEventListener('pageshow',e=>{if(e.persisted)check()});
+ window.addEventListener('online',check);
+ modal.addEventListener('close',()=>{if(latest>release)check()});
+ setInterval(check,60000);
+ check()
+}
+if(typeof location!=='undefined'&&/^https?:$/.test(location.protocol))installUpdates();
+
+</script>
+</body>
+</html>
