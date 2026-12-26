@@ -310,8 +310,8 @@ add('R8','26','Яку дію слід виключити при відкриті
 add('C6','28','Після значної крововтрати поранений поки відповідає на питання. Яка сукупність ознак посилює підозру на шок?','Холодна липка шкіра та часте дихання','Тепла суха шкіра та рівне дихання','Лише біль під час руху пальця','Лише локальний синець біля рани','Збережена здатність відповідати не виключає шоку. Оцініть також свідомість, пульс на зап’ястку та контроль кровотечі.');
 add('C7','28','В одного пораненого є турнікет на нозі й затампонована рана під тиснучою пов’язкою на іншій ділянці. Що перевіряти повторно?','Обидва місця зупинки кровотечі','Тільки турнікет','Тільки тиснучу пов’язку','Лише ту рану, яка болить сильніше','Кожен засіб зупинки кровотечі потребує повторної оцінки. Ефективність одного засобу нічого не говорить про стан іншої рани.');
 add('C8',6,'Поранений має ознаки геморагічного шоку. Чи можна зараз замінювати ефективний турнікет тиснучою пов’язкою?','Ні, шок виключає таку заміну','Так, якщо минуло 30 хвилин','Так, якщо поранений просить через біль','Так, якщо пов’язка вже підготовлена','Відсутність шоку є однією з обов’язкових умов конверсії. Залиште ефективний турнікет на місці й терміново залучіть медика.');
-add('H6','29','У спекотний день поранений втратив багато крові. Чи потрібно запобігати втраті тепла?','Так, навіть за високої температури повітря','Лише після заходу сонця','Лише якщо промок одяг','Тільки після появи тремтіння','Тяжка крововтрата створює ризик гіпотермії навіть у спеку. Зменшуйте втрати тепла з урахуванням умов і стану людини.');
-add('H7','29','Чому охолодження тіла може ускладнити зупинку кровотечі?','Погіршується згортання крові','Кров починає згортатися швидше','Зникає потреба у прямому тиску','Знижується лише чутливість до болю','Крововтрата сприяє охолодженню, а порушення згортання через холод може посилити кровотечу.');
+add('H6','30','У спекотний день поранений втратив багато крові. Чи потрібно запобігати втраті тепла?','Так, навіть за високої температури повітря','Лише після заходу сонця','Лише якщо промок одяг','Тільки після появи тремтіння','Тяжка крововтрата створює ризик гіпотермії навіть у спеку. Зменшуйте втрати тепла з урахуванням умов і стану людини.');
+add('H7','30','Чому охолодження тіла може ускладнити зупинку кровотечі?','Погіршується згортання крові','Кров починає згортатися швидше','Зникає потреба у прямому тиску','Знижується лише чутливість до болю','Крововтрата сприяє охолодженню, а порушення згортання через холод може посилити кровотечу.');
 add('H8',7,'Пораненого перевозять на відкритій платформі під дощем. Під ним уже є каремат. Що додати для збереження тепла?','Сухий утеплювач і зовнішній захист від опадів та вітру','Лише ще один каремат знизу','Тільки суху марлю на відкриті ділянки','Залишити мокру ковдру без зовнішнього захисту','Під час евакуації важливо захистити утеплювач від намокання та вітру. Зберігайте доступ до дихальних шляхів для спостереження.');
 
 const icons={
@@ -339,8 +339,9 @@ const main=$('#main'),modal=$('#modal');
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 const storageKey='marchquiz_ua_1';
 const blankStats=()=>({rounds:0,total:0,correct:0,skipped:0,topics:{},missed:[],history:[]});
-const defaultSize=10;
-let state={sound:false,size:defaultSize,types:Object.keys(topics),stats:blankStats(),defaultsVersion:2};
+const allQuestions=999; // Existing value of the “Усі” option in saved settings.
+const defaultsVersion=3;
+let state={sound:false,size:allQuestions,types:Object.keys(topics),stats:blankStats(),defaultsVersion};
 let persisted=true;
 
 function mix(items){
@@ -375,7 +376,20 @@ function start(deck,review=false){
  round=state.round={deck:deck||newDeck(state.types,state.size),idx:0,record:[],review,done:false};
  save()
 }
-if(!round?.deck?.length||!round.deck.every(validQuestion))start(newDeck(state.types,state.size,true));
+const migrateDefaults=(state.defaultsVersion??0)<defaultsVersion;
+const useAll=migrateDefaults&&state.size===10&&state.types.length===Object.keys(topics).length;
+if(migrateDefaults)state.defaultsVersion=defaultsVersion;
+if(useAll)state.size=allQuestions;
+if(!round?.deck?.length||!round.deck.every(validQuestion)){
+ start(newDeck(state.types,state.size,true))
+}else if(migrateDefaults){
+ // Keep existing questions and answers in their original positions.
+ if(useAll&&!round.done&&!round.review){
+   const included=new Set(round.deck.map(q=>q.id));
+   round.deck.push(...newDeck(state.types,allQuestions).filter(q=>!included.has(q.id)))
+ }
+ save()
+}
 function tone(positive){
  if(!state.sound)return;
  try{
@@ -478,7 +492,7 @@ function guide(){
 }
 function configure(){
  settings={size:state.size,types:state.types.slice()};
- dialog('Налаштування квізу',`<fieldset><legend>Запитань у раунді</legend><div class="mode wide">${[5,10,20,999].map(n=>`<button data-size="${n}" aria-pressed="${n===settings.size}">${n===999?'Усі':n}</button>`).join('')}</div></fieldset><fieldset><legend>Теми</legend>${Object.entries(topics).map(([k,title])=>`<label class="check"><input type="checkbox" value="${k}" ${settings.types.includes(k)?'checked':''}>${title}</label>`).join('')}</fieldset><p class="note" id="amount" aria-live="polite"></p><button class="action full" id="start" data-act="apply">Почати новий раунд</button>`);
+ dialog('Налаштування квізу',`<fieldset><legend>Запитань у раунді</legend><div class="mode wide">${[5,10,20,allQuestions].map(n=>`<button data-size="${n}" aria-pressed="${n===settings.size}">${n===allQuestions?'Усі':n}</button>`).join('')}</div></fieldset><fieldset><legend>Теми</legend>${Object.entries(topics).map(([k,title])=>`<label class="check"><input type="checkbox" value="${k}" ${settings.types.includes(k)?'checked':''}>${title}</label>`).join('')}</fieldset><p class="note" id="amount" aria-live="polite"></p><button class="action full" id="start" data-act="apply">Почати новий раунд</button>`);
  modal.querySelectorAll('input').forEach(el=>el.onchange=updateConfig);updateConfig()
 }
 function updateConfig(){
@@ -514,7 +528,7 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
  if(d.page)return go(d.page);
  if(d.pick!=null)return answer(+d.pick);
- if(d.info)return details(byId[d.info]);
+ if(d.info)return details(entries[d.info]);
  if(d.size){settings.size=+d.size;modal.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',el===b));updateConfig();return}
  if(d.act)actions[d.act]()
 });
@@ -559,7 +573,7 @@ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setT
 updateSound();go('play');landscape();
 
 
-const release=1798212091954;
+const release=1798278243768;
 function installUpdates(){
  const current=new URL(location.href);
  if(current.searchParams.has('v')){
